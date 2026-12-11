@@ -14,8 +14,12 @@ create table if not exists public.projects (
   images jsonb not null default '[]'::jsonb,
   primary_index int not null default 0,
   sort_order int not null default 0,
+  featured boolean not null default false,
+  hidden boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+create unique index if not exists projects_un_solo_destacado on public.projects ((true)) where featured;
 
 alter table public.projects enable row level security;
 

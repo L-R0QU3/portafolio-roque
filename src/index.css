@@ -13,6 +13,7 @@
   --bg: #0c0d10; --band: #131419; --card: #17181e; --glass: rgba(255,255,255,.045); --line: rgba(255,255,255,.11);
   --ink: #f1f1ee; --muted: #9a9ca6; --accent: #b6f33b; --accent-ink: #b6f33b; --on-accent: #0a1209;
   --indigo: #8b8cff; --coral: #ff9d7a; --sky: #6ccaff;
+  --paper: #17181e; --paper-ink: #f1f1ee;
 }
 html { scroll-behavior: smooth; }
 body {

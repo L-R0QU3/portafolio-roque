@@ -90,7 +90,8 @@ export default function App() {
   const nav = Object.entries(ux.nav)
   const more = lang === 'es' ? 'Ver más' : 'View more'
   const pending = lang === 'es' ? 'Capturas pendientes' : 'Screenshots pending'
-  const [featured, ...rest] = projects
+  const featured = projects.find((p) => p.featured) ?? projects[0]
+  const rest = projects.filter((p) => p !== featured)
 
   const stackGroups = [
     ...stack.map((g) => ({ name: g.group[lang], items: g.items })),
@@ -183,7 +184,7 @@ export default function App() {
               return (
                 <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full">
                   <motion.button onClick={() => setSelected(p)} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                    className="group flex h-full w-full cursor-pointer flex-col rounded-3xl p-3 text-left"
+                    className="group flex h-full w-full cursor-pointer flex-col rounded-3xl border p-3 text-left rule"
                     style={{ background: 'var(--paper)', color: 'var(--paper-ink)' }} aria-label={`${more}: ${p.title}`}>
                     <div className="aspect-[16/9] overflow-hidden rounded-2xl">
                       {thumb
@@ -195,7 +196,7 @@ export default function App() {
                         <p className="display truncate text-xl">{p.title}</p>
                         <p className="mt-0.5 truncate text-xs opacity-60">{statusLabel[p.status][lang]}</p>
                       </div>
-                      <span className="flex shrink-0 items-center gap-1.5 rounded-full py-2 pl-4 pr-2 text-xs font-bold" style={{ background: '#0d0e12', color: '#fff' }}>
+                      <span className="flex shrink-0 items-center gap-1.5 rounded-full py-2 pl-4 pr-2 text-xs font-bold" style={{ background: 'var(--paper-ink)', color: 'var(--paper)' }}>
                         {more}
                         <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}><ArrowUpRight size={14} /></span>
                       </span>

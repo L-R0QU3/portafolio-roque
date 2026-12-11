@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { Trash2, Plus, Upload, LogOut, ArrowLeft } from 'lucide-react'
+import { Trash2, Plus, Upload, LogOut, ArrowLeft, Star, Eye, EyeOff } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { fromRow, seedRecords, type ProjectImage, type ProjectRecord, type Row } from './lib/projects'
 import { statusLabel, type Status } from './data'
@@ -10,8 +10,9 @@ const BUCKET = 'project-images'
 interface Draft {
   id?: string; title: string; status: Status; desc_es: string; desc_en: string; tech: string
   planned: boolean; repo_url: string; live_url: string; images: ProjectImage[]; primary_index: number; sort_order: number
+  featured: boolean; hidden: boolean
 }
-const empty = (order: number): Draft => ({ title: '', status: 'dev', desc_es: '', desc_en: '', tech: '', planned: false, repo_url: '', live_url: '', images: [], primary_index: 0, sort_order: order })
+const empty = (order: number): Draft => ({ title: '', status: 'dev', desc_es: '', desc_en: '', tech: '', planned: false, repo_url: '', live_url: '', images: [], primary_index: 0, sort_order: order, featured: false, hidden: false })
 
 /** Reduce la imagen a 1600px máx. y la convierte a WebP para ahorrar almacenamiento. */
 async function compress(file: File): Promise<Blob> {
@@ -97,7 +98,31 @@ function Panel({ onLogout }: { onLogout: () => void }) {
   const edit = (p: ProjectRecord) => setDraft({
     id: p.id, title: p.title, status: p.status, desc_es: p.desc.es, desc_en: p.desc.en, tech: p.tech.join(', '),
     planned: p.planned, repo_url: p.repo_url ?? '', live_url: p.live_url ?? '', images: p.images, primary_index: p.primary_index, sort_order: p.sort_order,
+    featured: p.featured, hidden: p.hidden,
   })
+
+  /** Solo puede haber un destacado: quita la marca a todos los demás. */
+  const clearFeatured = async (exceptId?: string) => {
+    let q = sb.from('projects').update({ featured: false }).eq('featured', true)
+    if (exceptId) q = q.neq('id', exceptId)
+    return q
+  }
+
+  const toggleFeatured = async (p: ProjectRecord) => {
+    setMsg('')
+    if (!p.featured) {
+      const { error } = await clearFeatured(p.id)
+      if (error) return setMsg(error.message)
+    }
+    const { error } = await sb.from('projects').update({ featured: !p.featured }).eq('id', p.id)
+    if (error) setMsg(error.message); else load()
+  }
+
+  const toggleHidden = async (p: ProjectRecord) => {
+    setMsg('')
+    const { error } = await sb.from('projects').update({ hidden: !p.hidden }).eq('id', p.id)
+    if (error) setMsg(error.message); else load()
+  }
 
   const upload = async (files: FileList | null) => {
     if (!files || !draft) return
@@ -134,6 +159,11 @@ function Panel({ onLogout }: { onLogout: () => void }) {
       tech: draft.tech.split(',').map((s) => s.trim()).filter(Boolean), tech_planned: draft.planned,
       repo_url: draft.repo_url.trim() || null, live_url: draft.live_url.trim() || null,
       images: draft.images, primary_index: draft.primary_index, sort_order: draft.sort_order,
+      featured: draft.featured, hidden: draft.hidden,
+    }
+    if (draft.featured) {
+      const { error } = await clearFeatured(draft.id)
+      if (error) { setBusy(false); return setMsg(error.message) }
     }
     const { error } = draft.id ? await sb.from('projects').update(payload).eq('id', draft.id) : await sb.from('projects').insert(payload)
     setBusy(false)
@@ -180,11 +210,22 @@ function Panel({ onLogout }: { onLogout: () => void }) {
           )}
           {list.map((p) => (
             <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-b-[1.5px] py-4 rule">
-              <div>
-                <p className="display text-2xl">{p.title}</p>
+              <div style={{ opacity: p.hidden ? 0.5 : 1 }}>
+                <p className="display flex items-center gap-2 text-2xl">
+                  {p.title}
+                  {p.featured && <span className="chip"><Star size={11} className="mr-1" /> Destacado</span>}
+                  {p.hidden && <span className="mono muted rounded-full border px-2 py-0.5 text-[10px] uppercase rule">Oculto</span>}
+                </p>
                 <p className="mono muted text-xs">{statusLabel[p.status].es} · {p.images.length} imagen(es){p.repo_url ? ' · con repo' : ''}</p>
               </div>
               <div className="flex gap-2">
+                <button className="btn btn-sm !px-0 w-9" onClick={() => toggleFeatured(p)} title={p.featured ? 'Quitar destacado' : 'Marcar como destacado'} aria-label="Destacar"
+                  style={p.featured ? { background: 'var(--accent)', color: 'var(--on-accent)', borderColor: 'transparent' } : undefined}>
+                  <Star size={15} fill={p.featured ? 'currentColor' : 'none'} />
+                </button>
+                <button className="btn btn-sm !px-0 w-9" onClick={() => toggleHidden(p)} title={p.hidden ? 'Mostrar en el sitio' : 'Ocultar del sitio'} aria-label="Ocultar">
+                  {p.hidden ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
                 <button className="btn btn-sm" onClick={() => edit(p)}>Editar</button>
                 <button className="btn btn-sm" onClick={() => remove(p)} aria-label="Eliminar"><Trash2 size={15} /></button>
               </div>
@@ -232,6 +273,10 @@ function Panel({ onLogout }: { onLogout: () => void }) {
             </div>
           </div>
 
+          <div className="flex flex-wrap gap-6 rounded-xl border p-4 rule">
+            <label className="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={draft.featured} onChange={(e) => set('featured', e.target.checked)} /> <Star size={15} /> Proyecto destacado <span className="muted">(solo uno; reemplaza al actual)</span></label>
+            <label className="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={draft.hidden} onChange={(e) => set('hidden', e.target.checked)} /> <EyeOff size={15} /> Ocultar del sitio</label>
+          </div>
           <div><label className="label">Orden (menor = primero)</label><input className="input w-28" type="number" value={draft.sort_order} onChange={(e) => set('sort_order', Number(e.target.value))} /></div>
           <div className="flex gap-3">
             <button className="btn btn-solid" disabled={busy} type="submit">Guardar</button>
