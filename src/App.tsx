@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, CheckCircle2, Rocket, ExternalLink } from 'lucide-react'
+import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, Rocket, ExternalLink } from 'lucide-react'
 import { profile, stack, extra, experience, certs, education, statusLabel, t, t3, type Lang, type Tech } from './data'
 import { loadProjects, primaryImage, seedRecords, type ProjectRecord } from './lib/projects'
 import ProjectModal, { Placeholder } from './ProjectModal'
@@ -98,6 +98,14 @@ export default function App() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   useEffect(() => { loadProjects().then(setProjects) }, [])
+
+  // Resalta en el menú la sección visible
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const obs = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    ;['top', ...Object.keys(t3.es.nav)].forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el) })
+    return () => obs.disconnect()
+  }, [])
   useEffect(() => { document.documentElement.classList.toggle('dark', dark); localStorage.setItem('theme-v3', dark ? 'dark' : 'light') }, [dark])
   useEffect(() => { document.documentElement.lang = lang; localStorage.setItem('lang', lang) }, [lang])
 
@@ -121,9 +129,10 @@ export default function App() {
           <a href="#top" className="display text-2xl leading-none tracking-tight" aria-label="RØQUE">R<span className="accent">Ø</span>QUE</a>
           <nav className="hidden gap-7 lg:flex">
             {nav.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="group relative text-[13px] font-semibold uppercase tracking-wide muted transition-colors hover:text-[var(--ink)]">
+              <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}
+                className={`group relative text-[13px] font-semibold uppercase tracking-wide transition-colors hover:text-[var(--ink)] ${active === id ? '' : 'muted'}`}>
                 {label}
-                <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 rounded transition-all duration-300 group-hover:w-full" style={{ background: 'var(--accent)' }} />
+                <span className={`absolute -bottom-1.5 left-0 h-0.5 rounded transition-all duration-300 group-hover:w-full ${active === id ? 'w-full' : 'w-0'}`} style={{ background: 'var(--accent)' }} />
               </a>
             ))}
           </nav>
@@ -348,8 +357,8 @@ export default function App() {
                 <div className="relative overflow-hidden rounded-3xl border p-6 rule"
                   style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--card)), var(--card) 70%)', borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--line))' }}>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="chip"><CheckCircle2 size={12} className="mr-1.5" />{education.next.tag[lang]}</span>
-                    <span className="mono muted text-xs">{education.inst}</span>
+                    <span className="chip"><GraduationCap size={12} className="mr-1.5" />{education.next.tag[lang]}</span>
+                    <span className="mono muted text-xs">{education.inst} · {education.next.period[lang]}</span>
                   </div>
                   <h3 className="display mt-4 text-xl leading-tight">{education.next.title[lang]}</h3>
                   <p className="muted mt-2 text-sm leading-relaxed">{education.next.text[lang]}</p>

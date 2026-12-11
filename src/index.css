@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "devicon/devicon.min.css";
+@import "./devicons.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

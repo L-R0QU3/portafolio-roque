@@ -1,0 +1,39 @@
+/* Íconos de Devicon usados en el sitio (SVG como máscara: hereda el color del texto o el color de marca con .colored).
+   Reemplaza a devicon.min.css (~1,7 MB de fuente) por solo los íconos necesarios. Para agregar uno: copia su SVG desde
+   node_modules/devicon/icons/<nombre>/ a src/assets/devicons/ y agrega sus dos reglas aquí. */
+[class^='devicon-'],[class*=' devicon-']{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex-shrink:0;background-color:currentColor;-webkit-mask:var(--di) center/contain no-repeat;mask:var(--di) center/contain no-repeat}
+.devicon-angularjs-plain{--di:url('./assets/devicons/angularjs-plain.svg')}.devicon-angularjs-plain.colored{color:#c4473a}
+.devicon-csharp-plain{--di:url('./assets/devicons/csharp-plain.svg')}.devicon-csharp-plain.colored{color:#68217a}
+.devicon-css3-plain{--di:url('./assets/devicons/css3-plain.svg')}.devicon-css3-plain.colored{color:#3d8fc6}
+.devicon-django-plain{--di:url('./assets/devicons/django-plain.svg')}.devicon-django-plain.colored{color:#092e20}
+.devicon-docker-plain{--di:url('./assets/devicons/docker-plain.svg')}.devicon-docker-plain.colored{color:#019bc6}
+.devicon-dotnetcore-plain{--di:url('./assets/devicons/dotnetcore-plain.svg')}.devicon-dotnetcore-plain.colored{color:#623697}
+.devicon-express-original{--di:url('./assets/devicons/express-original.svg')}.devicon-express-original.colored{color:#444}
+.devicon-firebase-plain{--di:url('./assets/devicons/firebase-plain.svg')}.devicon-firebase-plain.colored{color:#ffa000}
+.devicon-flask-original{--di:url('./assets/devicons/flask-original.svg')}.devicon-flask-original.colored{color:#010101}
+.devicon-git-plain{--di:url('./assets/devicons/git-plain.svg')}.devicon-git-plain.colored{color:#f34f29}
+.devicon-github-original{--di:url('./assets/devicons/github-original.svg')}.devicon-github-original.colored{color:#181616}
+.devicon-googlecloud-plain{--di:url('./assets/devicons/googlecloud-plain.svg')}.devicon-googlecloud-plain.colored{color:#557ebf}
+.devicon-html5-plain{--di:url('./assets/devicons/html5-plain.svg')}.devicon-html5-plain.colored{color:#e54d26}
+.devicon-java-plain{--di:url('./assets/devicons/java-plain.svg')}.devicon-java-plain.colored{color:#ea2d2e}
+.devicon-javascript-plain{--di:url('./assets/devicons/javascript-plain.svg')}.devicon-javascript-plain.colored{color:#f0db4f}
+.devicon-kubernetes-plain{--di:url('./assets/devicons/kubernetes-plain.svg')}.devicon-kubernetes-plain.colored{color:#326ce5}
+.devicon-linkedin-plain{--di:url('./assets/devicons/linkedin-plain.svg')}.devicon-linkedin-plain.colored{color:#0076b2}
+.devicon-microsoftsqlserver-plain{--di:url('./assets/devicons/microsoftsqlserver-plain.svg')}.devicon-microsoftsqlserver-plain.colored{color:#ee352c}
+.devicon-mongodb-plain{--di:url('./assets/devicons/mongodb-plain.svg')}.devicon-mongodb-plain.colored{color:#4faa41}
+.devicon-mysql-plain{--di:url('./assets/devicons/mysql-plain.svg')}.devicon-mysql-plain.colored{color:#00618a}
+.devicon-nodejs-plain{--di:url('./assets/devicons/nodejs-plain.svg')}.devicon-nodejs-plain.colored{color:#5fa04e}
+.devicon-postgresql-plain{--di:url('./assets/devicons/postgresql-plain.svg')}.devicon-postgresql-plain.colored{color:#336791}
+.devicon-postman-plain{--di:url('./assets/devicons/postman-plain.svg')}.devicon-postman-plain.colored{color:#f37036}
+.devicon-python-plain{--di:url('./assets/devicons/python-plain.svg')}.devicon-python-plain.colored{color:#ffd845}
+.devicon-react-original{--di:url('./assets/devicons/react-original.svg')}.devicon-react-original.colored{color:#61dafb}
+.devicon-redhat-plain{--di:url('./assets/devicons/redhat-plain.svg')}.devicon-redhat-plain.colored{color:#e93442}
+.devicon-spring-original{--di:url('./assets/devicons/spring-original.svg')}.devicon-spring-original.colored{color:#5fb832}
+.devicon-supabase-plain{--di:url('./assets/devicons/supabase-plain.svg')}.devicon-supabase-plain.colored{color:#3ecf8e}
+.devicon-tailwindcss-original{--di:url('./assets/devicons/tailwindcss-original.svg')}.devicon-tailwindcss-original.colored{color:#38bdf8}
+.devicon-typescript-plain{--di:url('./assets/devicons/typescript-plain.svg')}.devicon-typescript-plain.colored{color:#007acc}
+.devicon-vercel-original{--di:url('./assets/devicons/vercel-original.svg')}.devicon-vercel-original.colored{color:#000}
+.devicon-visualbasic-plain{--di:url('./assets/devicons/visualbasic-plain.svg')}.devicon-visualbasic-plain.colored{color:#004e8c}
+.devicon-visualstudio-plain{--di:url('./assets/devicons/visualstudio-plain.svg')}.devicon-visualstudio-plain.colored{color:#52218a}
+.devicon-vitejs-plain{--di:url('./assets/devicons/vitejs-plain.svg')}.devicon-vitejs-plain.colored{color:#ffdd35}
+.devicon-vscode-plain{--di:url('./assets/devicons/vscode-plain.svg')}.devicon-vscode-plain.colored{color:#3c99d4}

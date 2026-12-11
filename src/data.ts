@@ -198,9 +198,7 @@ export const t = {
     nav: { about: 'Perfil', stack: 'Stack', projects: 'Proyectos', experience: 'Experiencia', contact: 'Contacto' },
     role: 'Técnico en Programación y Analista de Sistemas',
     headline: 'Desarrollo aplicaciones web Full Stack.',
-    sub: 'Busco mi primera oportunidad como desarrollador Full Stack, en modalidad remota. Vengo del soporte TI y la enseñanza de informática, y estoy construyendo mi experiencia en desarrollo a través de proyectos propios.',
     cta1: 'Ver proyectos', cta2: 'Contactar',
-    available: 'Disponible · remoto',
     aboutTitle: 'Perfil',
     about: [
       'Soy desarrollador Full Stack, Técnico en Programación y Analista de Sistemas (AIEP). Construyo aplicaciones web completas: interfaces con React y TypeScript, APIs REST con Java y Spring Boot, Node.js con Express o Python con Django y Flask, y bases de datos diseñadas según lo que cada solución necesita.',
@@ -235,9 +233,7 @@ export const t = {
     nav: { about: 'Profile', stack: 'Stack', projects: 'Projects', experience: 'Experience', contact: 'Contact' },
     role: 'Programming Technician and Systems Analyst',
     headline: 'I build Full Stack web applications.',
-    sub: "I'm looking for my first opportunity as a Full Stack developer, remote. I come from IT support and teaching computing, and I'm building my development experience through my own projects.",
     cta1: 'View projects', cta2: 'Get in touch',
-    available: 'Open to opportunities · remote',
     aboutTitle: 'Profile',
     about: [
       "I'm a Full Stack developer, Programming Technician and Systems Analyst (AIEP). I build complete web applications: React and TypeScript interfaces, REST APIs with Java and Spring Boot, Node.js with Express or Python with Django and Flask, and databases designed around what each solution needs.",
@@ -274,22 +270,22 @@ export const t2 = {
   es: {
     more: 'Ver más', close: 'Cerrar', repo: 'Ver repositorio en GitHub', demo: 'Ver demo en vivo',
     noRepo: 'El repositorio aún no está publicado.', noImg: 'Capturas pendientes', stackOf: 'Tecnologías', planned: 'Tecnologías previstas',
-    sticker: 'Full Stack · Remoto', note: 'Nota', gallery: 'Galería', scroll: 'Desplázate',
+    sticker: 'Full Stack', note: 'Nota', gallery: 'Galería', scroll: 'Desplázate',
   },
   en: {
     more: 'View more', close: 'Close', repo: 'View repository on GitHub', demo: 'View live demo',
     noRepo: "The repository isn't public yet.", noImg: 'Screenshots pending', stackOf: 'Technologies', planned: 'Planned technologies',
-    sticker: 'Full Stack · Remote', note: 'Note', gallery: 'Gallery', scroll: 'Scroll',
+    sticker: 'Full Stack', note: 'Note', gallery: 'Gallery', scroll: 'Scroll',
   },
 }
 
 export const t3 = {
   es: {
-    nav: { projects: 'Proyectos', about: 'Sobre mí', stack: 'Stack', experience: 'Experiencia', education: 'Formación', contact: 'Contacto' },
+    nav: { projects: 'Proyectos', about: 'Sobre mí', experience: 'Experiencia', education: 'Formación', contact: 'Contacto' },
     cta: 'Contáctame', chip: 'RØQUE', h1a: 'Hola, soy RØQUE.', h1b: 'Desarrollador Full Stack.',
-    sub: 'Construyo aplicaciones web completas con React, Java/Spring Boot y Node.js, de la base de datos al despliegue. Diseño APIs REST seguras con autenticación JWT y roles, modelo datos en bases SQL y NoSQL, y trabajo con Docker y control de versiones en Git. Busco sumarme a un equipo de desarrollo en modalidad remota, aportando código limpio, mantenible y listo para producción.',
+    sub: 'Construyo aplicaciones web completas con React, Java/Spring Boot y Node.js, de la base de datos al despliegue. Diseño APIs REST seguras con autenticación JWT y roles, modelo datos en bases SQL y NoSQL, y trabajo con Docker y control de versiones en Git. Busco sumarme a un equipo de desarrollo, aportando código limpio, mantenible y listo para producción.',
     start: 'Comenzar',
-    avail: 'Disponible · remoto',
+    avail: 'Disponible para trabajar',
     aboutChip: 'SOBRE MÍ', aboutPre: 'Listo para sumar a', aboutAcc: 'tu equipo', aboutBtn: 'Hablemos', moreBtn: 'Más sobre mí',
     stats: ['Tecnologías en mi stack', 'Proyectos en este portafolio', 'Certificaciones (2026)'],
     stackChip: 'STACK', workChip: 'MIS PROYECTOS', workTitle: 'Proyectos recientes', featured: 'Proyecto destacado',
@@ -301,11 +297,11 @@ export const t3 = {
       ok: 'Mensaje enviado. Te responderé pronto.', err: 'No se pudo enviar el mensaje. Prueba por WhatsApp o escríbeme directo al correo.' },
   },
   en: {
-    nav: { projects: 'Projects', about: 'About', stack: 'Stack', experience: 'Experience', education: 'Education', contact: 'Contact' },
+    nav: { projects: 'Projects', about: 'About', experience: 'Experience', education: 'Education', contact: 'Contact' },
     cta: 'Contact me', chip: 'RØQUE', h1a: "Hi, I'm RØQUE.", h1b: 'Full Stack Developer.',
-    sub: 'I build complete web applications with React, Java/Spring Boot and Node.js, from the database to deployment. I design secure REST APIs with JWT authentication and roles, model data in SQL and NoSQL databases, and work with Docker and Git version control. Looking to join a development team, remote, contributing clean, maintainable, production-ready code.',
+    sub: 'I build complete web applications with React, Java/Spring Boot and Node.js, from the database to deployment. I design secure REST APIs with JWT authentication and roles, model data in SQL and NoSQL databases, and work with Docker and Git version control. Looking to join a development team, contributing clean, maintainable, production-ready code.',
     start: 'Get started',
-    avail: 'Available · remote',
+    avail: 'Available for work',
     aboutChip: 'ABOUT ME', aboutPre: 'Ready to join', aboutAcc: 'your team', aboutBtn: "Let's talk", moreBtn: 'More about me',
     stats: ['Technologies in my stack', 'Projects in this portfolio', 'Certifications (2026)'],
     stackChip: 'STACK', workChip: 'MY WORK', workTitle: 'Recent projects', featured: 'Featured project',
@@ -345,7 +341,8 @@ export const education = {
   ],
   next: {
     title: { es: 'Ingeniería en Informática', en: 'Computer Engineering' },
-    tag: { es: 'Confirmado', en: 'Confirmed' },
+    tag: { es: 'Continuidad de estudios', en: 'Continuing studies' },
+    period: { es: 'Actualidad', en: 'Present' },
     text: { es: 'Continúo mi formación con la Ingeniería en Informática en AIEP, sobre la base de mi título técnico.', en: 'I am continuing my studies with a Computer Engineering degree at AIEP, building on my technical degree.' },
   },
 }
@@ -375,7 +372,7 @@ export const aboutMore = {
     aiTitle: 'Desarrollo asistido por IA',
     ai: 'Uso Claude, DeepSeek y OpenAI Codex para acelerar el desarrollo. Reviso y entiendo todo lo que integro.',
     lookingTitle: 'Qué busco',
-    looking: 'Un rol Full Stack en un equipo de desarrollo, en modalidad remota, donde pueda aportar en frontend, backend y bases de datos.',
+    looking: 'Un rol Full Stack en un equipo de desarrollo, remoto o presencial, donde pueda aportar en frontend, backend y bases de datos.',
     close: 'Cerrar',
   },
   en: {
@@ -402,7 +399,7 @@ export const aboutMore = {
     aiTitle: 'AI-assisted development',
     ai: 'I use Claude, DeepSeek and OpenAI Codex to speed up development. I review and understand everything I integrate.',
     lookingTitle: 'What I am looking for',
-    looking: 'A Full Stack role in a development team, remote, where I can contribute across frontend, backend and databases.',
+    looking: 'A Full Stack role in a development team, remote or on-site, where I can contribute across frontend, backend and databases.',
     close: 'Close',
   },
 }
