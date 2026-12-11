@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, Rocket, ExternalLink } from 'lucide-react'
+import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, Rocket, ExternalLink, FileDown } from 'lucide-react'
 import { profile, stack, extra, experience, certs, education, statusLabel, t, t3, type Lang, type Tech } from './data'
 import { loadProjects, primaryImage, seedRecords, type ProjectRecord } from './lib/projects'
 import ProjectModal, { Placeholder } from './ProjectModal'
@@ -12,10 +12,11 @@ const palette = ['var(--accent)', 'var(--indigo)', 'var(--coral)', 'var(--sky)']
 const pillarIcons = [Monitor, Server, Database, Cloud]
 const techCount = stack.reduce((n, g) => n + g.items.length, 0)
 const heroText = {
-  es: { cta: 'Ver proyectos' },
-  en: { cta: 'View projects' },
+  es: { cta: 'Ver proyectos', cv: 'Descargar CV' },
+  en: { cta: 'View projects', cv: 'Download CV' },
 }
-const AVATAR_SOURCES = ['/avatar.jpg', '/avatar.jpeg', '/avatar.png', '/avatar.webp', 'https://i.postimg.cc/2jHD44q4/roque.jpg']
+const AVATAR_SOURCES = ['/roque.webp', '/roque.jpg']
+const CV_URL = '/CV-Roque-Desarrollador-Full-Stack.pdf'
 
 function TechIcon({ tech, size = 22 }: { tech: Tech; size?: number }) {
   const Fallback = fallbackIcons[tech.name] ?? Code2
@@ -58,7 +59,7 @@ function Portrait() {
       <div className="glass relative aspect-[4/5] overflow-hidden rounded-[2rem] p-3">
         <div className="h-full w-full overflow-hidden rounded-[1.5rem]" style={{ background: 'var(--card)' }}>
           {i < AVATAR_SOURCES.length
-            ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" />
+            ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" style={{ objectPosition: '58% 30%' }} />
             : <div className="display flex h-full items-center justify-center text-7xl accent">RØ</div>}
         </div>
       </div>
@@ -74,6 +75,17 @@ function Tile({ children, className = '', delay = 0, id }: { children: ReactNode
       {children}
     </motion.div>
   )
+}
+
+/** Toma las primeras tecnologías que caben en una línea de la tarjeta (~30 caracteres). */
+function fitTags(items: string[], budget = 30) {
+  const out: string[] = []
+  let used = 0
+  for (const n of items) {
+    if (out.length && used + n.length > budget) break
+    out.push(n); used += n.length + 3
+  }
+  return out
 }
 
 function TechTags({ items, max = 99 }: { items: string[]; max?: number }) {
@@ -163,6 +175,7 @@ export default function App() {
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a href="#projects" className="btn btn-solid">{hx.cta} <ArrowDown size={16} /></a>
+                <a href={CV_URL} download className="btn"><FileDown size={16} /> {hx.cv}</a>
                 <a href={profile.github} target="_blank" rel="noreferrer" className="btn !px-0 w-11" aria-label="GitHub"><i className="devicon-github-original text-lg" aria-hidden /></a>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn !px-0 w-11" aria-label="LinkedIn"><i className="devicon-linkedin-plain text-lg" aria-hidden /></a>
               </div>
@@ -231,7 +244,7 @@ export default function App() {
             </Reveal>
           )}
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={`mt-5 grid gap-5 sm:grid-cols-2 ${rest.length % 3 === 0 || rest.length > 4 ? 'lg:grid-cols-3' : ''}`}>
             {rest.map((p, i) => {
               const thumb = primaryImage(p)
               return (
@@ -244,6 +257,12 @@ export default function App() {
                         ? <img src={thumb} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         : <Placeholder title={p.title} label={pending} />}
                     </div>
+                    <ul className="mt-3 flex flex-wrap items-center gap-1.5 px-2">
+                      {fitTags(p.tech).map((n) => (
+                        <li key={n} className="mono whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px]" style={{ border: '1px solid color-mix(in srgb, var(--paper-ink) 18%, transparent)' }}>{n}</li>
+                      ))}
+                      {p.tech.length > fitTags(p.tech).length && <li className="mono rounded-full px-1 py-0.5 text-[10.5px] opacity-60">+{p.tech.length - fitTags(p.tech).length}</li>}
+                    </ul>
                     <div className="mt-auto flex items-end justify-between gap-3 px-2 pb-1 pt-3">
                       <div className="min-w-0">
                         <p className="display truncate text-lg">{p.title}</p>
@@ -356,9 +375,9 @@ export default function App() {
               <Reveal delay={0.06}>
                 <div className="relative overflow-hidden rounded-3xl border p-6 rule"
                   style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--card)), var(--card) 70%)', borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--line))' }}>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="chip"><GraduationCap size={12} className="mr-1.5" />{education.next.tag[lang]}</span>
-                    <span className="mono muted text-xs">{education.inst} · {education.next.period[lang]}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="chip whitespace-nowrap"><GraduationCap size={12} className="mr-1.5" />{education.next.tag[lang]}</span>
+                    <span className="mono muted whitespace-nowrap text-xs">{education.inst} · {education.next.period[lang]}</span>
                   </div>
                   <h3 className="display mt-4 text-xl leading-tight">{education.next.title[lang]}</h3>
                   <p className="muted mt-2 text-sm leading-relaxed">{education.next.text[lang]}</p>
@@ -402,6 +421,7 @@ export default function App() {
                     <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn" style={{ background: '#0A66C2', color: '#ffffff', borderColor: 'transparent' }}>
                       <i className="devicon-linkedin-plain text-[17px] leading-none" aria-hidden /> {ux.linkedin}
                     </a>
+                    <a href={CV_URL} download className="btn"><FileDown size={18} /> {hx.cv}</a>
                   </div>
                 </div>
                 <ContactForm lang={lang} />
