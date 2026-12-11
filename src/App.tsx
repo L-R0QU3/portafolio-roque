@@ -11,11 +11,9 @@ const fallbackIcons: Record<string, typeof Server> = { Render: Server, 'REST API
 const palette = ['var(--accent)', 'var(--indigo)', 'var(--coral)', 'var(--sky)']
 const pillarIcons = [Monitor, Server, Database, Cloud]
 const techCount = stack.reduce((n, g) => n + g.items.length, 0)
-const CORE = ['React', 'TypeScript', 'Tailwind CSS', 'Java', 'Spring Boot', 'Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Docker']
-const coreTech = CORE.map((n) => stack.flatMap((g) => g.items).find((it) => it.name === n)).filter((x): x is Tech => !!x)
 const heroText = {
-  es: { cta: 'Ver proyectos', stack: 'Stack principal', all: 'Ver todo', open: 'Abierto a', openText: 'Rol Full Stack · Remoto · Chile (GMT-3)', edu: 'Técnico AIEP · Ingeniería en Informática (confirmada)' },
-  en: { cta: 'View projects', stack: 'Core stack', all: 'See all', open: 'Open to', openText: 'Full Stack role · Remote · Chile (GMT-3)', edu: 'AIEP Technician · Computer Engineering (confirmed)' },
+  es: { cta: 'Ver proyectos', techs: 'tecnologías', open: 'Abierto a', openText: 'Rol Full Stack · Remoto · Chile (GMT-3)', edu: 'Técnico AIEP · Ingeniería en Informática (confirmada)' },
+  en: { cta: 'View projects', techs: 'technologies', open: 'Open to', openText: 'Full Stack role · Remote · Chile (GMT-3)', edu: 'AIEP Technician · Computer Engineering (confirmed)' },
 }
 const AVATAR_SOURCES = ['/avatar.jpg', '/avatar.jpeg', '/avatar.png', '/avatar.webp', 'https://i.postimg.cc/2jHD44q4/roque.jpg']
 
@@ -49,21 +47,29 @@ function Head({ chip, children, right }: { chip: string; children: ReactNode; ri
 
 function Hl({ children }: { children: ReactNode }) { return <span className="accent">{children}</span> }
 
-function Photo() {
+function Portrait() {
   const [i, setI] = useState(0)
   return (
-    <div className="h-full w-full overflow-hidden rounded-[1.1rem]" style={{ background: 'var(--card)' }}>
-      {i < AVATAR_SOURCES.length
-        ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" />
-        : <div className="display flex h-full items-center justify-center text-7xl accent">RØ</div>}
+    <div className="relative mx-auto w-full max-w-sm">
+      <svg viewBox="0 0 200 200" className="absolute -bottom-10 -left-10 h-44 w-44" fill="none" stroke="var(--accent)" aria-hidden>
+        <circle cx="100" cy="100" r="92" strokeWidth="12" strokeDasharray="1.5 4.5" opacity=".6" />
+        <circle cx="100" cy="100" r="70" strokeWidth="1" opacity=".5" />
+      </svg>
+      <div className="glass relative aspect-[4/5] overflow-hidden rounded-[2rem] p-3">
+        <div className="h-full w-full overflow-hidden rounded-[1.5rem]" style={{ background: 'var(--card)' }}>
+          {i < AVATAR_SOURCES.length
+            ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" />
+            : <div className="display flex h-full items-center justify-center text-7xl accent">RØ</div>}
+        </div>
+      </div>
     </div>
   )
 }
 
 /** Celda del bento del Hero. */
-function Tile({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+function Tile({ children, className = '', delay = 0, id }: { children: ReactNode; className?: string; delay?: number; id?: string }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    <motion.div id={id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={`glass rounded-3xl ${className}`} style={{ background: 'color-mix(in srgb, var(--card) 88%, transparent)' }}>
       {children}
     </motion.div>
@@ -132,7 +138,7 @@ export default function App() {
       <main id="top">
         {/* HERO — bento: todo lo importante en la primera pantalla */}
         <div className="tech-bg relative overflow-hidden">
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-4 px-6 pb-14 pt-8 lg:grid-cols-4 lg:grid-rows-[minmax(185px,1fr)_minmax(185px,1fr)_auto]">
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-4 px-6 pb-14 pt-8 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto]">
             {/* Intro */}
             <Tile className="flex flex-col justify-between gap-7 p-7 sm:p-8 lg:col-span-2 lg:row-span-2" delay={0}>
               <div>
@@ -153,45 +159,27 @@ export default function App() {
               </div>
             </Tile>
 
-            {/* Foto */}
-            <Tile className="order-3 aspect-[4/3] overflow-hidden p-2 lg:order-none lg:row-span-2 lg:aspect-auto" delay={0.05}>
-              <Photo />
-            </Tile>
-
-            {/* Proyecto destacado */}
-            {featured && (
-              <Tile className="group order-2 overflow-hidden lg:order-none" delay={0.1}>
-                <button onClick={() => setSelected(featured)} className="relative block h-full min-h-[180px] w-full text-left" aria-label={`${more}: ${featured.title}`}>
-                  <div className="absolute inset-0">
-                    {primaryImage(featured)
-                      ? <img src={primaryImage(featured)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                      : <Placeholder title={featured.title} label="" />}
+            {/* Stack técnico completo */}
+            <Tile className="scroll-mt-20 p-5 sm:p-6 lg:col-span-2 lg:row-span-2" delay={0.08} id="stack">
+              <h2 className="display text-lg">{tx.stackTitle}</h2>
+              <div className="mt-4 space-y-3.5">
+                {stackGroups.map((g) => (
+                  <div key={g.name} className="grid gap-2 sm:grid-cols-[92px_1fr]">
+                    <p className="mono muted pt-1.5 text-[10px] uppercase leading-tight tracking-widest">{g.name}</p>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {g.items.map((it) => (
+                        <li key={it.name} className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold rule" style={{ background: 'var(--bg)' }}>
+                          <TechIcon tech={it} size={14} />{it.name}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(8,9,12,.92), rgba(8,9,12,.1) 65%)' }} />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
-                    <div className="min-w-0">
-                      <p className="mono text-[10px] uppercase tracking-widest" style={{ color: 'var(--accent)' }}>{ux.featured}</p>
-                      <p className="display mt-1 truncate text-lg">{featured.title}</p>
-                    </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}><ArrowUpRight size={16} /></span>
-                  </div>
-                </button>
-              </Tile>
-            )}
-
-            {/* Stack principal */}
-            <Tile className="order-4 flex flex-col p-5 lg:order-none" delay={0.15}>
-              <div className="flex items-center justify-between">
-                <p className="mono muted text-[11px] uppercase tracking-widest">{hx.stack}</p>
-                <a href="#stack" className="muted text-xs font-semibold transition-colors hover:text-[var(--ink)]">{hx.all} →</a>
+                ))}
               </div>
-              <ul className="mt-4 grid flex-1 grid-cols-5 place-items-center gap-y-3">
-                {coreTech.map((it) => <li key={it.name} title={it.name}><TechIcon tech={it} size={26} /></li>)}
-              </ul>
             </Tile>
 
             {/* Cifras */}
-            <Tile className="order-5 grid grid-cols-3 divide-x p-0 lg:order-none lg:col-span-2 rule" delay={0.2}>
+            <Tile className="grid grid-cols-3 divide-x p-0 lg:col-span-2 rule" delay={0.2}>
               {[[`${techCount}+`, ux.stats[0]], [String(projects.length), ux.stats[1]], [String(certs.length), ux.stats[2]]].map(([n, l]) => (
                 <div key={l} className="p-5 rule">
                   <p className="display accent text-3xl">{n}</p>
@@ -201,7 +189,7 @@ export default function App() {
             </Tile>
 
             {/* Abierto a / Formación */}
-            <Tile className="order-6 flex flex-wrap items-center justify-between gap-4 p-5 lg:order-none lg:col-span-2" delay={0.25}>
+            <Tile className="flex flex-wrap items-center justify-between gap-4 p-5 lg:col-span-2" delay={0.25}>
               <div className="min-w-0">
                 <p className="mono muted text-[11px] uppercase tracking-widest">{hx.open}</p>
                 <p className="mt-1 font-bold">{hx.openText}</p>
@@ -275,21 +263,25 @@ export default function App() {
 
         {/* ABOUT */}
         <section id="about" className="scroll-mt-16 border-y py-24 rule" style={{ background: 'var(--band)' }}>
-          <div className="mx-auto grid max-w-6xl items-start gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
-            <Reveal>
-              <span className="chip">{ux.aboutChip}</span>
-              <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">
-                {ux.aboutPre} <Hl>{ux.aboutAcc}</Hl>
-              </h2>
-              <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <button onClick={() => setAboutOpen(true)} className="btn"><UserRound size={16} /> {ux.moreBtn}</button>
-                <a href="#contact" className="btn btn-solid">{ux.aboutBtn} <ArrowRight size={16} /></a>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+              <Reveal><Portrait /></Reveal>
+              <Reveal delay={0.1}>
+                <span className="chip">{ux.aboutChip}</span>
+                <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">
+                  {ux.aboutPre} <Hl>{ux.aboutAcc}</Hl>
+                </h2>
+                <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <button onClick={() => setAboutOpen(true)} className="btn"><UserRound size={16} /> {ux.moreBtn}</button>
+                  <a href="#contact" className="btn btn-solid">{ux.aboutBtn} <ArrowRight size={16} /></a>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal className="mt-16">
               <h3 className="mono muted text-xs uppercase tracking-widest">{tx.pillarsTitle}</h3>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {tx.pillars.map((p, i) => {
                   const Icon = pillarIcons[i]
                   return (
@@ -302,29 +294,6 @@ export default function App() {
                 })}
               </ul>
             </Reveal>
-          </div>
-        </section>
-
-        {/* STACK */}
-        <section id="stack" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
-          <Head chip={ux.stackChip}>{tx.stackTitle}</Head>
-          <p className="muted mt-3 max-w-2xl text-sm">{tx.stackSub}</p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {stackGroups.map((g, gi) => {
-              const isLastOdd = stackGroups.length % 2 !== 0 && gi === stackGroups.length - 1
-              return (
-                <Reveal key={g.name} delay={(gi % 2) * 0.06} className={isLastOdd ? 'md:col-span-2' : ''}>
-                  <div className="glass h-full rounded-3xl p-6" style={{ background: 'var(--card)' }}>
-                    <h3 className="display text-lg">{g.name}</h3>
-                    <ul className="mt-4 flex flex-wrap gap-2.5">
-                      {g.items.map((it) => (
-                        <motion.li key={it.name} whileHover={{ y: -3 }} className="glass flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold"><TechIcon tech={it} />{it.name}</motion.li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-              )
-            })}
           </div>
         </section>
 
