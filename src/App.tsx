@@ -171,14 +171,14 @@ export default function App() {
             {/* Stack técnico completo */}
             <Tile className="flex scroll-mt-20 flex-col p-5 sm:p-6 lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1" delay={0.08} id="stack">
               <h2 className="display text-lg">{tx.stackTitle}</h2>
-              <div className="mt-4 flex flex-1 flex-col justify-between gap-3.5">
+              <div className="mt-4 flex flex-1 flex-col justify-between gap-4">
                 {stackGroups.map((g) => (
-                  <div key={g.name} className="grid gap-2 sm:grid-cols-[92px_1fr]">
-                    <p className="mono muted pt-1.5 text-[10px] uppercase leading-tight tracking-widest">{g.name}</p>
-                    <ul className="flex flex-wrap gap-1.5">
+                  <div key={g.name}>
+                    <p className="mono muted mb-2 text-[10px] uppercase tracking-widest">{g.name}</p>
+                    <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                       {g.items.map((it) => (
-                        <li key={it.name} className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-semibold rule" style={{ background: 'var(--bg)' }}>
-                          <TechIcon tech={it} size={14} />{it.name}
+                        <li key={it.name} className="flex min-w-0 items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11.5px] font-semibold rule" style={{ background: 'var(--bg)' }}>
+                          <TechIcon tech={it} size={15} /><span className="truncate">{it.name}</span>
                         </li>
                       ))}
                     </ul>
