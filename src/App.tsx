@@ -12,8 +12,8 @@ const palette = ['var(--accent)', 'var(--indigo)', 'var(--coral)', 'var(--sky)']
 const pillarIcons = [Monitor, Server, Database, Cloud]
 const techCount = stack.reduce((n, g) => n + g.items.length, 0)
 const heroText = {
-  es: { cta: 'Ver proyectos', techs: 'tecnologías', open: 'Abierto a', openText: 'Rol Full Stack · Remoto · Chile (GMT-3)', edu: 'Técnico AIEP · Ingeniería en Informática (confirmada)' },
-  en: { cta: 'View projects', techs: 'technologies', open: 'Open to', openText: 'Full Stack role · Remote · Chile (GMT-3)', edu: 'AIEP Technician · Computer Engineering (confirmed)' },
+  es: { cta: 'Ver proyectos' },
+  en: { cta: 'View projects' },
 }
 const AVATAR_SOURCES = ['/avatar.jpg', '/avatar.jpeg', '/avatar.png', '/avatar.webp', 'https://i.postimg.cc/2jHD44q4/roque.jpg']
 
@@ -38,7 +38,7 @@ function Head({ chip, children, right }: { chip: string; children: ReactNode; ri
     <Reveal className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <span className="chip">{chip}</span>
-        <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">{children}</h2>
+        <h2 className="display mt-3 text-3xl leading-tight sm:text-4xl">{children}</h2>
       </div>
       {right}
     </Reveal>
@@ -50,7 +50,7 @@ function Hl({ children }: { children: ReactNode }) { return <span className="acc
 function Portrait() {
   const [i, setI] = useState(0)
   return (
-    <div className="relative mx-auto w-full max-w-sm">
+    <div className="relative mx-auto w-full max-w-[240px]">
       <svg viewBox="0 0 200 200" className="absolute -bottom-10 -left-10 h-44 w-44" fill="none" stroke="var(--accent)" aria-hidden>
         <circle cx="100" cy="100" r="92" strokeWidth="12" strokeDasharray="1.5 4.5" opacity=".6" />
         <circle cx="100" cy="100" r="70" strokeWidth="1" opacity=".5" />
@@ -138,9 +138,9 @@ export default function App() {
       <main id="top">
         {/* HERO — bento: todo lo importante en la primera pantalla */}
         <div className="tech-bg relative overflow-hidden">
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-4 px-6 pb-14 pt-8 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto]">
+          <div className="relative z-10 mx-auto grid max-w-6xl content-center gap-4 px-6 py-8 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-4 lg:grid-rows-[auto_auto]">
             {/* Intro */}
-            <Tile className="flex flex-col justify-between gap-7 p-7 sm:p-8 lg:col-span-2 lg:row-span-2" delay={0}>
+            <Tile className="flex flex-col justify-between gap-7 p-7 sm:p-8 lg:col-span-2 lg:col-start-1 lg:row-start-1" delay={0}>
               <div>
                 <p className="muted flex items-center gap-2 text-sm">
                   <span className="relative flex h-2 w-2">
@@ -160,9 +160,9 @@ export default function App() {
             </Tile>
 
             {/* Stack técnico completo */}
-            <Tile className="scroll-mt-20 p-5 sm:p-6 lg:col-span-2 lg:row-span-2" delay={0.08} id="stack">
+            <Tile className="flex scroll-mt-20 flex-col p-5 sm:p-6 lg:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1" delay={0.08} id="stack">
               <h2 className="display text-lg">{tx.stackTitle}</h2>
-              <div className="mt-4 space-y-3.5">
+              <div className="mt-4 flex flex-1 flex-col justify-between gap-3.5">
                 {stackGroups.map((g) => (
                   <div key={g.name} className="grid gap-2 sm:grid-cols-[92px_1fr]">
                     <p className="mono muted pt-1.5 text-[10px] uppercase leading-tight tracking-widest">{g.name}</p>
@@ -179,7 +179,7 @@ export default function App() {
             </Tile>
 
             {/* Cifras */}
-            <Tile className="grid grid-cols-3 divide-x p-0 lg:col-span-2 rule" delay={0.2}>
+            <Tile className="grid grid-cols-3 divide-x p-0 lg:col-span-2 lg:col-start-1 lg:row-start-2 rule" delay={0.2}>
               {[[`${techCount}+`, ux.stats[0]], [String(projects.length), ux.stats[1]], [String(certs.length), ux.stats[2]]].map(([n, l]) => (
                 <div key={l} className="p-5 rule">
                   <p className="display accent text-3xl">{n}</p>
@@ -188,40 +188,31 @@ export default function App() {
               ))}
             </Tile>
 
-            {/* Abierto a / Formación */}
-            <Tile className="flex flex-wrap items-center justify-between gap-4 p-5 lg:col-span-2" delay={0.25}>
-              <div className="min-w-0">
-                <p className="mono muted text-[11px] uppercase tracking-widest">{hx.open}</p>
-                <p className="mt-1 font-bold">{hx.openText}</p>
-                <p className="muted mt-1 flex items-center gap-1.5 text-xs"><GraduationCap size={14} className="accent" /> {hx.edu}</p>
-              </div>
-              <a href="#contact" className="btn btn-solid btn-sm">{ux.cta} <ArrowRight size={14} /></a>
-            </Tile>
           </div>
         </div>
 
         {/* PROJECTS — primero, es lo que el reclutador quiere ver */}
-        <section id="projects" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+        <section id="projects" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-16 lg:py-14">
           <Head chip={ux.workChip}>{ux.workTitle}</Head>
           <p className="muted mt-3 max-w-2xl text-sm">{tx.projectsSub}</p>
 
           {featured && (
-            <Reveal className="mt-10">
+            <Reveal className="mt-8">
               <div className="glass grid overflow-hidden rounded-3xl lg:grid-cols-[1.15fr_1fr]" style={{ background: 'var(--card)', borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--line))' }}>
-                <button onClick={() => setSelected(featured)} className="group block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[340px]" aria-label={`${more}: ${featured.title}`}>
+                <button onClick={() => setSelected(featured)} className="group block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[250px]" aria-label={`${more}: ${featured.title}`}>
                   {primaryImage(featured)
                     ? <img src={primaryImage(featured)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     : <Placeholder title={featured.title} label={pending} />}
                 </button>
-                <div className="flex flex-col p-6 sm:p-8">
+                <div className="flex flex-col p-6 sm:p-7">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="chip"><Rocket size={12} className="mr-1.5" />{ux.featured}</span>
                     <span className="mono muted text-xs">{statusLabel[featured.status][lang]}</span>
                   </div>
-                  <h3 className="display mt-4 text-3xl leading-tight sm:text-4xl">{featured.title}</h3>
-                  <p className="muted mt-3 line-clamp-4 text-[15px] leading-relaxed">{featured.desc[lang]}</p>
-                  <div className="mt-5"><TechTags items={featured.tech} max={7} /></div>
-                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                  <h3 className="display mt-3 text-2xl leading-tight sm:text-3xl">{featured.title}</h3>
+                  <p className="muted mt-2 line-clamp-3 text-sm leading-relaxed">{featured.desc[lang]}</p>
+                  <div className="mt-4"><TechTags items={featured.tech} max={7} /></div>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-5">
                     <button onClick={() => setSelected(featured)} className="btn btn-solid">{more} <ArrowUpRight size={16} /></button>
                     {featured.live_url && <a href={featured.live_url} target="_blank" rel="noreferrer" className="btn"><ExternalLink size={16} /> Demo</a>}
                     {featured.repo_url && <a href={featured.repo_url} target="_blank" rel="noreferrer" className="btn !px-0 w-11" aria-label="GitHub"><i className="devicon-github-original text-lg" aria-hidden /></a>}
@@ -231,7 +222,7 @@ export default function App() {
             </Reveal>
           )}
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((p, i) => {
               const thumb = primaryImage(p)
               return (
@@ -244,9 +235,9 @@ export default function App() {
                         ? <img src={thumb} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         : <Placeholder title={p.title} label={pending} />}
                     </div>
-                    <div className="mt-auto flex items-end justify-between gap-3 px-2 pb-2 pt-4">
+                    <div className="mt-auto flex items-end justify-between gap-3 px-2 pb-1 pt-3">
                       <div className="min-w-0">
-                        <p className="display truncate text-xl">{p.title}</p>
+                        <p className="display truncate text-lg">{p.title}</p>
                         <p className="mt-0.5 truncate text-xs opacity-60">{statusLabel[p.status][lang]}</p>
                       </div>
                       <span className="flex shrink-0 items-center gap-1.5 rounded-full py-2 pl-4 pr-2 text-xs font-bold" style={{ background: 'var(--paper-ink)', color: 'var(--paper)' }}>
@@ -262,33 +253,32 @@ export default function App() {
         </section>
 
         {/* ABOUT */}
-        <section id="about" className="scroll-mt-16 border-y py-24 rule" style={{ background: 'var(--band)' }}>
+        <section id="about" className="scroll-mt-16 border-y py-16 lg:py-14 rule" style={{ background: 'var(--band)' }}>
           <div className="mx-auto max-w-6xl px-6">
-            <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="grid items-center gap-12 lg:grid-cols-[0.7fr_1.3fr]">
               <Reveal><Portrait /></Reveal>
               <Reveal delay={0.1}>
                 <span className="chip">{ux.aboutChip}</span>
-                <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">
+                <h2 className="display mt-3 text-3xl leading-tight sm:text-4xl">
                   {ux.aboutPre} <Hl>{ux.aboutAcc}</Hl>
                 </h2>
-                <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="muted mt-5 space-y-3 text-[15px] leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
+                <div className="mt-6 flex flex-wrap gap-3">
                   <button onClick={() => setAboutOpen(true)} className="btn"><UserRound size={16} /> {ux.moreBtn}</button>
                   <a href="#contact" className="btn btn-solid">{ux.aboutBtn} <ArrowRight size={16} /></a>
                 </div>
               </Reveal>
             </div>
 
-            <Reveal className="mt-16">
+            <Reveal className="mt-10">
               <h3 className="mono muted text-xs uppercase tracking-widest">{tx.pillarsTitle}</h3>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {tx.pillars.map((p, i) => {
                   const Icon = pillarIcons[i]
                   return (
-                    <motion.li key={p.title} whileHover={{ y: -4 }} className="glass rounded-2xl p-5" style={{ background: 'var(--card)' }}>
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: palette[i], color: '#0a0b0e' }}><Icon size={20} /></span>
-                      <p className="display mt-4 text-base">{p.title}</p>
-                      <p className="muted mt-2 text-sm leading-relaxed">{p.desc}</p>
+                    <motion.li key={p.title} whileHover={{ y: -4 }} className="glass rounded-2xl p-4" style={{ background: 'var(--card)' }}>
+                      <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: palette[i], color: '#0a0b0e' }}><Icon size={18} /></span><span className="display text-base">{p.title}</span></span>
+                      <p className="muted mt-3 text-[13px] leading-relaxed">{p.desc}</p>
                     </motion.li>
                   )
                 })}
@@ -298,13 +288,13 @@ export default function App() {
         </section>
 
         {/* EXPERIENCE */}
-        <section id="experience" className="scroll-mt-16 border-y py-24 rule" style={{ background: 'var(--band)' }}>
+        <section id="experience" className="scroll-mt-16 border-y py-16 lg:py-14 rule" style={{ background: 'var(--band)' }}>
           <div className="mx-auto max-w-6xl px-6">
             <Head chip={ux.expChip}>{tx.expTitle}</Head>
-            <div className="mt-10 space-y-4">
+            <div className="mt-8 space-y-3">
               {experience.map((e) => (
                 <Reveal key={e.org + e.period}>
-                  <div className="glass grid gap-4 rounded-3xl p-6 sm:p-7 md:grid-cols-[200px_1fr]" style={{ background: 'var(--card)' }}>
+                  <div className="glass grid gap-3 rounded-3xl p-5 sm:p-6 md:grid-cols-[200px_1fr]" style={{ background: 'var(--card)' }}>
                     <div>
                       <p className="display accent text-xl">{e.period}</p>
                       <p className="muted mt-1 text-xs font-semibold">{e.org}</p>
@@ -323,24 +313,24 @@ export default function App() {
         </section>
 
         {/* EDUCATION — bento: todo con el mismo peso visual */}
-        <section id="education" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+        <section id="education" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-16 lg:py-14">
           <Head chip={ux.eduChip}>{ux.eduTitle}</Head>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-5">
+          <div className="mt-8 grid gap-5 lg:grid-cols-5">
             {/* Título técnico + certificaciones de la carrera */}
             <Reveal className="lg:col-span-3">
-              <div className="glass h-full rounded-3xl p-7 sm:p-9" style={{ background: 'var(--card)' }}>
+              <div className="glass h-full rounded-3xl p-6 sm:p-7" style={{ background: 'var(--card)' }}>
                 <div className="flex items-start justify-between gap-4">
                   <span className="chip">{education.inst} · {education.period}</span>
                   <GraduationCap className="accent shrink-0" size={30} />
                 </div>
-                <h3 className="display mt-5 text-2xl leading-tight sm:text-3xl">{education.degree[lang]}</h3>
-                <p className="muted mt-4 text-[15px] leading-relaxed">{education.profile[lang]}</p>
+                <h3 className="display mt-4 text-xl leading-tight sm:text-2xl">{education.degree[lang]}</h3>
+                <p className="muted mt-3 text-sm leading-relaxed">{education.profile[lang]}</p>
 
-                <h4 className="mono muted mt-8 text-xs uppercase tracking-widest">{ux.aiepCerts}</h4>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <h4 className="mono muted mt-6 text-xs uppercase tracking-widest">{ux.aiepCerts}</h4>
+                <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {education.certs.map((c, i) => (
-                    <li key={c.name.es} className="flex gap-3 rounded-2xl border p-4 rule" style={{ background: 'var(--bg)' }}>
+                    <li key={c.name.es} className="flex gap-3 rounded-xl border p-3 rule" style={{ background: 'var(--bg)' }}>
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: palette[i], color: '#0a0b0e' }}><Award size={18} /></span>
                       <div>
                         <p className="text-sm font-bold leading-snug">{c.name[lang]}</p>
@@ -355,24 +345,24 @@ export default function App() {
             <div className="flex flex-col gap-5 lg:col-span-2">
               {/* Ingeniería */}
               <Reveal delay={0.06}>
-                <div className="relative overflow-hidden rounded-3xl border p-7 rule"
+                <div className="relative overflow-hidden rounded-3xl border p-6 rule"
                   style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--card)), var(--card) 70%)', borderColor: 'color-mix(in srgb, var(--accent) 45%, var(--line))' }}>
                   <div className="flex items-center justify-between gap-3">
                     <span className="chip"><CheckCircle2 size={12} className="mr-1.5" />{education.next.tag[lang]}</span>
                     <span className="mono muted text-xs">{education.inst}</span>
                   </div>
-                  <h3 className="display mt-5 text-2xl leading-tight">{education.next.title[lang]}</h3>
+                  <h3 className="display mt-4 text-xl leading-tight">{education.next.title[lang]}</h3>
                   <p className="muted mt-2 text-sm leading-relaxed">{education.next.text[lang]}</p>
                 </div>
               </Reveal>
 
               {/* Certificaciones profesionales */}
               <Reveal delay={0.12} className="flex-1">
-                <div className="glass h-full rounded-3xl p-7" style={{ background: 'var(--card)' }}>
+                <div className="glass h-full rounded-3xl p-6" style={{ background: 'var(--card)' }}>
                   <h4 className="mono muted text-xs uppercase tracking-widest">{ux.onlineCerts}</h4>
-                  <ul className="mt-4 space-y-3">
+                  <ul className="mt-3 space-y-2.5">
                     {certs.map((c, i) => (
-                      <li key={c.name} className="flex items-center gap-3 rounded-2xl border p-4 rule" style={{ background: 'var(--bg)' }}>
+                      <li key={c.name} className="flex items-center gap-3 rounded-xl border p-3 rule" style={{ background: 'var(--bg)' }}>
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: palette[(i + 1) % palette.length], color: '#0a0b0e' }}><Award size={18} /></span>
                         <div className="min-w-0">
                           <p className="text-sm font-bold leading-snug">{c.name}</p>
@@ -390,11 +380,11 @@ export default function App() {
         {/* CONTACT */}
         <section id="contact" className="mx-auto max-w-6xl scroll-mt-16 px-6 pb-24">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border p-8 sm:p-14 rule" style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--indigo) 22%, var(--card)), var(--card) 60%)' }}>
+            <div className="relative overflow-hidden rounded-[2rem] border p-8 sm:p-12 rule" style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--indigo) 22%, var(--card)), var(--card) 60%)' }}>
               <div className="relative grid items-center gap-12 lg:grid-cols-2">
                 <div>
                   <span className="chip">{ux.contactChip}</span>
-                  <h2 className="display mt-5 text-5xl leading-tight sm:text-6xl">{ux.ctaA} <Hl>{ux.ctaB}</Hl></h2>
+                  <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">{ux.ctaA} <Hl>{ux.ctaB}</Hl></h2>
                   <p className="muted mt-5 max-w-md">{tx.contactSub}</p>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <a href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(ux.waMsg)}`} target="_blank" rel="noreferrer" className="btn" style={{ background: '#25D366', color: '#06210f', borderColor: 'transparent' }}>

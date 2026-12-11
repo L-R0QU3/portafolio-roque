@@ -287,7 +287,7 @@ export const t3 = {
   es: {
     nav: { projects: 'Proyectos', about: 'Sobre mí', stack: 'Stack', experience: 'Experiencia', education: 'Formación', contact: 'Contacto' },
     cta: 'Contáctame', chip: 'RØQUE', h1a: 'Hola, soy RØQUE.', h1b: 'Desarrollador Full Stack.',
-    sub: 'Construyo aplicaciones web completas con React, Java/Spring Boot y Node.js, de la base de datos al despliegue. Busco sumarme a un equipo de desarrollo en modalidad remota.',
+    sub: 'Construyo aplicaciones web completas con React, Java/Spring Boot y Node.js, de la base de datos al despliegue. Diseño APIs REST seguras con autenticación JWT y roles, modelo datos en bases SQL y NoSQL, y trabajo con Docker y control de versiones en Git. Busco sumarme a un equipo de desarrollo en modalidad remota, aportando código limpio, mantenible y listo para producción.',
     start: 'Comenzar',
     avail: 'Disponible · remoto',
     aboutChip: 'SOBRE MÍ', aboutPre: 'Listo para sumar a', aboutAcc: 'tu equipo', aboutBtn: 'Hablemos', moreBtn: 'Más sobre mí',
@@ -303,7 +303,7 @@ export const t3 = {
   en: {
     nav: { projects: 'Projects', about: 'About', stack: 'Stack', experience: 'Experience', education: 'Education', contact: 'Contact' },
     cta: 'Contact me', chip: 'RØQUE', h1a: "Hi, I'm RØQUE.", h1b: 'Full Stack Developer.',
-    sub: 'I build complete web applications with React, Java/Spring Boot and Node.js, from the database to deployment. Looking to join a development team, remote.',
+    sub: 'I build complete web applications with React, Java/Spring Boot and Node.js, from the database to deployment. I design secure REST APIs with JWT authentication and roles, model data in SQL and NoSQL databases, and work with Docker and Git version control. Looking to join a development team, remote, contributing clean, maintainable, production-ready code.',
     start: 'Get started',
     avail: 'Available · remote',
     aboutChip: 'ABOUT ME', aboutPre: 'Ready to join', aboutAcc: 'your team', aboutBtn: "Let's talk", moreBtn: 'More about me',
