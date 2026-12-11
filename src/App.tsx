@@ -1,14 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Hourglass, Server, Network, Database, Workflow, Code2, Award, LayoutTemplate, Wrench, GraduationCap } from 'lucide-react'
+import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Hourglass, Server, Network, Database, Workflow, Code2, Award, LayoutTemplate, Wrench, GraduationCap, Bot, Monitor, Cloud, Zap, Timer, Users, MessagesSquare, ShieldCheck } from 'lucide-react'
 import { profile, stack, extra, experience, certs, education, statusLabel, t, t3, type Lang, type Tech } from './data'
 import { loadProjects, primaryImage, seedRecords, type ProjectRecord } from './lib/projects'
 import ProjectModal, { Placeholder } from './ProjectModal'
 import ContactForm from './ContactForm'
 
 const fallbackIcons: Record<string, typeof Server> = { Render: Server, 'REST APIs': Network, SQL: Database, 'CI/CD': Workflow }
-const serviceIcons = [Code2, LayoutTemplate, Wrench, GraduationCap]
+const serviceIcons = [Code2, LayoutTemplate, Wrench, Bot]
 const serviceColors = ['var(--accent)', 'var(--indigo)', 'var(--coral)', 'var(--sky)']
+const pillarIcons = [Monitor, Server, Database, Cloud]
+const strengthIcons = [Zap, Timer, Users, MessagesSquare, ShieldCheck, Hourglass]
+const techCount = stack.reduce((n, g) => n + g.items.length, 0)
 const AVATAR_SOURCES = ['/avatar.jpg', '/avatar.jpeg', '/avatar.png', '/avatar.webp', 'https://i.postimg.cc/2jHD44q4/roque.jpg']
 
 function TechIcon({ tech, size = 22 }: { tech: Tech; size?: number }) {
@@ -148,7 +151,7 @@ export default function App() {
               </h2>
               <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
               <div className="mt-8 grid grid-cols-3 gap-3">
-                {['40+', String(projects.length), '3'].map((n, i) => (
+                {[`${techCount}+`, String(projects.length), String(certs.length)].map((n, i) => (
                   <div key={i} className="glass rounded-2xl p-4">
                     <p className="display accent text-3xl">{n}</p>
                     <p className="muted mt-1 text-xs leading-snug">{ux.stats[i]}</p>
@@ -161,13 +164,18 @@ export default function App() {
 
           <Reveal className="mt-16">
             <aside className="glass rounded-3xl p-7 sm:p-9">
-              <h3 className="display text-2xl">{tx.honestTitle}</h3>
-              <ul className="mt-5 grid gap-5 md:grid-cols-3">
-                {tx.honest.map((p, i) => (
-                  <li key={p} className="flex gap-4 text-[15px] leading-relaxed">
-                    <span className="display accent text-2xl leading-none">{i + 1}</span><span className="muted">{p}</span>
-                  </li>
-                ))}
+              <h3 className="display text-2xl">{tx.pillarsTitle}</h3>
+              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {tx.pillars.map((p, i) => {
+                  const Icon = pillarIcons[i]
+                  return (
+                    <motion.li key={p.title} whileHover={{ y: -4 }} className="rounded-2xl border p-5 rule" style={{ background: 'var(--card)' }}>
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: serviceColors[i], color: '#0a0b0e' }}><Icon size={20} /></span>
+                      <p className="display mt-4 text-base">{p.title}</p>
+                      <p className="muted mt-2 text-sm leading-relaxed">{p.desc}</p>
+                    </motion.li>
+                  )
+                })}
               </ul>
             </aside>
           </Reveal>
@@ -202,6 +210,27 @@ export default function App() {
         <section id="projects" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
           <Head chip={ux.workChip}>{ux.workTitle}</Head>
           <p className="muted mt-3 max-w-2xl text-sm">{tx.projectsSub}</p>
+
+          {/* FORTALEZAS */}
+          <Reveal className="mt-10">
+            <div className="glass rounded-3xl p-6 sm:p-8">
+              <h3 className="display text-xl">{ux.strengthsTitle}</h3>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {ux.strengths.map((s, i) => {
+                  const Icon = strengthIcons[i]
+                  return (
+                    <motion.li key={s.title} whileHover={{ y: -3 }} className="flex gap-4 rounded-2xl border p-4 rule" style={{ background: 'var(--card)' }}>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: 'color-mix(in srgb, var(--accent) 16%, transparent)', color: 'var(--accent-ink)' }}><Icon size={19} /></span>
+                      <div>
+                        <p className="text-[15px] font-bold leading-snug">{s.title}</p>
+                        <p className="muted mt-1 text-sm leading-relaxed">{s.desc}</p>
+                      </div>
+                    </motion.li>
+                  )
+                })}
+              </ul>
+            </div>
+          </Reveal>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => {
@@ -353,10 +382,13 @@ export default function App() {
                   <h2 className="display mt-5 text-5xl leading-tight sm:text-6xl">{ux.ctaA} <Hl>{ux.ctaB}</Hl></h2>
                   <p className="muted mt-5 max-w-md">{tx.contactSub}</p>
                   
-                  {/* BOTÓN DE WHATSAPP ÚNICAMENTE */}
-                  <div className="mt-8 flex flex-col items-start gap-3">
+                  {/* WHATSAPP + LINKEDIN */}
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
                     <a href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(ux.waMsg)}`} target="_blank" rel="noreferrer" className="btn" style={{ background: '#25D366', color: '#06210f', borderColor: 'transparent' }}>
                       <MessageCircle size={18} /> {ux.wa}
+                    </a>
+                    <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn" style={{ background: '#0A66C2', color: '#ffffff', borderColor: 'transparent' }}>
+                      <i className="devicon-linkedin-plain text-[17px] leading-none" aria-hidden /> {ux.linkedin}
                     </a>
                   </div>
                 </div>
@@ -367,7 +399,13 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="muted border-t py-6 text-center text-xs rule">© {new Date().getFullYear()} {profile.name} · {tx.footer}</footer>
+      <footer className="muted border-t py-6 text-center text-xs rule">
+        <div className="mb-3 flex items-center justify-center gap-4 text-lg">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition-colors hover:text-[var(--ink)]"><i className="devicon-github-original" aria-hidden /></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-[#0A66C2]"><i className="devicon-linkedin-plain" aria-hidden /></a>
+        </div>
+        © {new Date().getFullYear()} {profile.name} · {tx.footer}
+      </footer>
 
       <AnimatePresence>{selected && <ProjectModal project={selected} lang={lang} onClose={() => setSelected(null)} />}</AnimatePresence>
     </>
