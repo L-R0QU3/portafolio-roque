@@ -11,6 +11,12 @@ const fallbackIcons: Record<string, typeof Server> = { Render: Server, 'REST API
 const palette = ['var(--accent)', 'var(--indigo)', 'var(--coral)', 'var(--sky)']
 const pillarIcons = [Monitor, Server, Database, Cloud]
 const techCount = stack.reduce((n, g) => n + g.items.length, 0)
+const CORE = ['React', 'TypeScript', 'Tailwind CSS', 'Java', 'Spring Boot', 'Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Docker']
+const coreTech = CORE.map((n) => stack.flatMap((g) => g.items).find((it) => it.name === n)).filter((x): x is Tech => !!x)
+const heroText = {
+  es: { cta: 'Ver proyectos', stack: 'Stack principal', all: 'Ver todo', open: 'Abierto a', openText: 'Rol Full Stack · Remoto · Chile (GMT-3)', edu: 'Técnico AIEP · Ingeniería en Informática (confirmada)' },
+  en: { cta: 'View projects', stack: 'Core stack', all: 'See all', open: 'Open to', openText: 'Full Stack role · Remote · Chile (GMT-3)', edu: 'AIEP Technician · Computer Engineering (confirmed)' },
+}
 const AVATAR_SOURCES = ['/avatar.jpg', '/avatar.jpeg', '/avatar.png', '/avatar.webp', 'https://i.postimg.cc/2jHD44q4/roque.jpg']
 
 function TechIcon({ tech, size = 22 }: { tech: Tech; size?: number }) {
@@ -43,22 +49,24 @@ function Head({ chip, children, right }: { chip: string; children: ReactNode; ri
 
 function Hl({ children }: { children: ReactNode }) { return <span className="accent">{children}</span> }
 
-function Portrait() {
+function Photo() {
   const [i, setI] = useState(0)
   return (
-    <div className="relative mx-auto w-full max-w-sm">
-      <svg viewBox="0 0 200 200" className="absolute -bottom-10 -left-10 h-44 w-44" fill="none" stroke="var(--accent)" aria-hidden>
-        <circle cx="100" cy="100" r="92" strokeWidth="12" strokeDasharray="1.5 4.5" opacity=".6" />
-        <circle cx="100" cy="100" r="70" strokeWidth="1" opacity=".5" />
-      </svg>
-      <div className="glass relative aspect-[3/4] overflow-hidden rounded-[2rem] p-3">
-        <div className="h-full w-full overflow-hidden rounded-[1.5rem]" style={{ background: 'var(--card)' }}>
-          {i < AVATAR_SOURCES.length
-            ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" />
-            : <div className="display flex h-full items-center justify-center text-7xl accent">RØ</div>}
-        </div>
-      </div>
+    <div className="h-full w-full overflow-hidden rounded-[1.1rem]" style={{ background: 'var(--card)' }}>
+      {i < AVATAR_SOURCES.length
+        ? <img src={AVATAR_SOURCES[i]} alt={profile.name} onError={() => setI(i + 1)} className="h-full w-full object-cover" />
+        : <div className="display flex h-full items-center justify-center text-7xl accent">RØ</div>}
     </div>
+  )
+}
+
+/** Celda del bento del Hero. */
+function Tile({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`glass rounded-3xl ${className}`} style={{ background: 'color-mix(in srgb, var(--card) 88%, transparent)' }}>
+      {children}
+    </motion.div>
   )
 }
 
@@ -79,7 +87,7 @@ export default function App() {
   const [projects, setProjects] = useState<ProjectRecord[]>(seedRecords)
   const [selected, setSelected] = useState<ProjectRecord | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
-  const tx = t[lang]; const ux = t3[lang]
+  const tx = t[lang]; const ux = t3[lang]; const hx = heroText[lang]
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
@@ -122,28 +130,85 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* HERO */}
-        <div className="tech-bg relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
-          <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-20 pt-16 text-center">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="flex flex-col items-center">
-              <span className="chip">{ux.chip}</span>
-              <h1 className="display mt-6 text-5xl leading-[1.02] sm:text-7xl">
-                {ux.h1a}<br /><Hl>{ux.h1b}</Hl>
-              </h1>
-              <p className="muted mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">{ux.sub}</p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a href="#projects" className="btn btn-solid">{ux.start} <ArrowDown size={16} /></a>
+        {/* HERO — bento: todo lo importante en la primera pantalla */}
+        <div className="tech-bg relative overflow-hidden">
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-4 px-6 pb-14 pt-8 lg:grid-cols-4 lg:grid-rows-[minmax(185px,1fr)_minmax(185px,1fr)_auto]">
+            {/* Intro */}
+            <Tile className="flex flex-col justify-between gap-7 p-7 sm:p-8 lg:col-span-2 lg:row-span-2" delay={0}>
+              <div>
+                <p className="muted flex items-center gap-2 text-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: 'var(--accent)' }} />
+                    <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--accent)' }} />
+                  </span>
+                  {ux.avail}
+                </p>
+                <h1 className="display mt-5 text-4xl leading-[1.04] sm:text-5xl xl:text-[3.5rem]">{ux.h1a}<br /><Hl>{ux.h1b}</Hl></h1>
+                <p className="muted mt-4 max-w-lg text-[15px] leading-relaxed">{ux.sub}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a href="#projects" className="btn btn-solid">{hx.cta} <ArrowDown size={16} /></a>
                 <a href={profile.github} target="_blank" rel="noreferrer" className="btn !px-0 w-11" aria-label="GitHub"><i className="devicon-github-original text-lg" aria-hidden /></a>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn !px-0 w-11" aria-label="LinkedIn"><i className="devicon-linkedin-plain text-lg" aria-hidden /></a>
               </div>
-              <p className="muted mt-6 flex items-center justify-center gap-2 text-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: 'var(--accent)' }} />
-                  <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--accent)' }} />
-                </span>
-                {ux.avail}
-              </p>
-            </motion.div>
+            </Tile>
+
+            {/* Foto */}
+            <Tile className="order-3 aspect-[4/3] overflow-hidden p-2 lg:order-none lg:row-span-2 lg:aspect-auto" delay={0.05}>
+              <Photo />
+            </Tile>
+
+            {/* Proyecto destacado */}
+            {featured && (
+              <Tile className="group order-2 overflow-hidden lg:order-none" delay={0.1}>
+                <button onClick={() => setSelected(featured)} className="relative block h-full min-h-[180px] w-full text-left" aria-label={`${more}: ${featured.title}`}>
+                  <div className="absolute inset-0">
+                    {primaryImage(featured)
+                      ? <img src={primaryImage(featured)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      : <Placeholder title={featured.title} label="" />}
+                  </div>
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(8,9,12,.92), rgba(8,9,12,.1) 65%)' }} />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
+                    <div className="min-w-0">
+                      <p className="mono text-[10px] uppercase tracking-widest" style={{ color: 'var(--accent)' }}>{ux.featured}</p>
+                      <p className="display mt-1 truncate text-lg">{featured.title}</p>
+                    </div>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}><ArrowUpRight size={16} /></span>
+                  </div>
+                </button>
+              </Tile>
+            )}
+
+            {/* Stack principal */}
+            <Tile className="order-4 flex flex-col p-5 lg:order-none" delay={0.15}>
+              <div className="flex items-center justify-between">
+                <p className="mono muted text-[11px] uppercase tracking-widest">{hx.stack}</p>
+                <a href="#stack" className="muted text-xs font-semibold transition-colors hover:text-[var(--ink)]">{hx.all} →</a>
+              </div>
+              <ul className="mt-4 grid flex-1 grid-cols-5 place-items-center gap-y-3">
+                {coreTech.map((it) => <li key={it.name} title={it.name}><TechIcon tech={it} size={26} /></li>)}
+              </ul>
+            </Tile>
+
+            {/* Cifras */}
+            <Tile className="order-5 grid grid-cols-3 divide-x p-0 lg:order-none lg:col-span-2 rule" delay={0.2}>
+              {[[`${techCount}+`, ux.stats[0]], [String(projects.length), ux.stats[1]], [String(certs.length), ux.stats[2]]].map(([n, l]) => (
+                <div key={l} className="p-5 rule">
+                  <p className="display accent text-3xl">{n}</p>
+                  <p className="muted mt-1 text-xs leading-snug">{l}</p>
+                </div>
+              ))}
+            </Tile>
+
+            {/* Abierto a / Formación */}
+            <Tile className="order-6 flex flex-wrap items-center justify-between gap-4 p-5 lg:order-none lg:col-span-2" delay={0.25}>
+              <div className="min-w-0">
+                <p className="mono muted text-[11px] uppercase tracking-widest">{hx.open}</p>
+                <p className="mt-1 font-bold">{hx.openText}</p>
+                <p className="muted mt-1 flex items-center gap-1.5 text-xs"><GraduationCap size={14} className="accent" /> {hx.edu}</p>
+              </div>
+              <a href="#contact" className="btn btn-solid btn-sm">{ux.cta} <ArrowRight size={14} /></a>
+            </Tile>
           </div>
         </div>
 
@@ -210,46 +275,32 @@ export default function App() {
 
         {/* ABOUT */}
         <section id="about" className="scroll-mt-16 border-y py-24 rule" style={{ background: 'var(--band)' }}>
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid items-center gap-16 lg:grid-cols-2">
-              <Reveal><Portrait /></Reveal>
-              <Reveal delay={0.1}>
-                <span className="chip">{ux.aboutChip}</span>
-                <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">
-                  {ux.aboutPre} <Hl>{ux.aboutAcc}</Hl>
-                </h2>
-                <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
-                <div className="mt-8 grid grid-cols-3 gap-3">
-                  {[`${techCount}+`, String(projects.length), String(certs.length)].map((n, i) => (
-                    <div key={i} className="glass rounded-2xl p-4">
-                      <p className="display accent text-3xl">{n}</p>
-                      <p className="muted mt-1 text-xs leading-snug">{ux.stats[i]}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button onClick={() => setAboutOpen(true)} className="btn"><UserRound size={16} /> {ux.moreBtn}</button>
-                  <a href="#contact" className="btn btn-solid">{ux.aboutBtn} <ArrowRight size={16} /></a>
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal className="mt-16">
-              <aside className="glass rounded-3xl p-7 sm:p-9" style={{ background: 'var(--card)' }}>
-                <h3 className="display text-2xl">{tx.pillarsTitle}</h3>
-                <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {tx.pillars.map((p, i) => {
-                    const Icon = pillarIcons[i]
-                    return (
-                      <motion.li key={p.title} whileHover={{ y: -4 }} className="rounded-2xl border p-5 rule" style={{ background: 'var(--bg)' }}>
-                        <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: palette[i], color: '#0a0b0e' }}><Icon size={20} /></span>
-                        <p className="display mt-4 text-base">{p.title}</p>
-                        <p className="muted mt-2 text-sm leading-relaxed">{p.desc}</p>
-                      </motion.li>
-                    )
-                  })}
-                </ul>
-              </aside>
+          <div className="mx-auto grid max-w-6xl items-start gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
+            <Reveal>
+              <span className="chip">{ux.aboutChip}</span>
+              <h2 className="display mt-4 text-4xl leading-tight sm:text-5xl">
+                {ux.aboutPre} <Hl>{ux.aboutAcc}</Hl>
+              </h2>
+              <div className="muted mt-6 space-y-4 leading-relaxed">{tx.about.map((p) => <p key={p}>{p}</p>)}</div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button onClick={() => setAboutOpen(true)} className="btn"><UserRound size={16} /> {ux.moreBtn}</button>
+                <a href="#contact" className="btn btn-solid">{ux.aboutBtn} <ArrowRight size={16} /></a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <h3 className="mono muted text-xs uppercase tracking-widest">{tx.pillarsTitle}</h3>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {tx.pillars.map((p, i) => {
+                  const Icon = pillarIcons[i]
+                  return (
+                    <motion.li key={p.title} whileHover={{ y: -4 }} className="glass rounded-2xl p-5" style={{ background: 'var(--card)' }}>
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: palette[i], color: '#0a0b0e' }}><Icon size={20} /></span>
+                      <p className="display mt-4 text-base">{p.title}</p>
+                      <p className="muted mt-2 text-sm leading-relaxed">{p.desc}</p>
+                    </motion.li>
+                  )
+                })}
+              </ul>
             </Reveal>
           </div>
         </section>
