@@ -45,8 +45,8 @@ export default function ProjectModal({ project, lang, onClose }: { project: Proj
         </div>
 
         <div className="overflow-y-auto">
-          <div className="aspect-[16/9] w-full border-b-[1.5px] rule" style={{ background: 'var(--card)' }}>
-            {img ? <img src={img.url} alt={project.title} className="h-full w-full object-cover" /> : <Placeholder title={project.title} label={tx.noImg} />}
+          <div className="relative aspect-[16/9] w-full min-w-0 border-b-[1.5px] rule" style={{ background: 'var(--card)' }}>
+            {img ? <img src={img.url} alt={project.title} className="absolute inset-0 h-full w-full object-cover" /> : <Placeholder title={project.title} label={tx.noImg} />}
           </div>
 
           {project.images.length > 1 && (

@@ -270,9 +270,9 @@ export default function App() {
           {featured && (
             <Reveal className="mt-8">
               <div className="glass grid grid-cols-1 overflow-hidden rounded-3xl lg:grid-cols-[1.15fr_1fr]" style={{ background: 'var(--card)', borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--line))' }}>
-                <button onClick={() => setSelected(featured)} className="group block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[250px]" aria-label={`${more}: ${featured.title}`}>
+                <button onClick={() => setSelected(featured)} className="group relative block aspect-[16/10] w-full min-w-0 overflow-hidden lg:aspect-auto lg:min-h-[250px]" aria-label={`${more}: ${featured.title}`}>
                   {primaryImage(featured)
-                    ? <img src={primaryImage(featured)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    ? <img src={primaryImage(featured)} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     : <Placeholder title={featured.title} label={pending} />}
                 </button>
                 <div className="flex flex-col p-6 sm:p-7">
@@ -299,11 +299,11 @@ export default function App() {
               return (
                 <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full min-w-0">
                   <motion.button onClick={() => setSelected(p)} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                    className="group flex h-full w-full cursor-pointer flex-col rounded-3xl border p-3 text-left rule"
+                    className="group flex h-full w-full min-w-0 cursor-pointer flex-col rounded-3xl border p-3 text-left rule"
                     style={{ background: 'var(--paper)', color: 'var(--paper-ink)' }} aria-label={`${more}: ${p.title}`}>
-                    <div className="aspect-[16/9] overflow-hidden rounded-2xl">
+                    <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden rounded-2xl">
                       {thumb
-                        ? <img src={thumb} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        ? <img src={thumb} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         : <Placeholder title={p.title} label={pending} />}
                     </div>
                     <ul className="mt-3 flex flex-wrap items-center gap-1.5 px-2">
