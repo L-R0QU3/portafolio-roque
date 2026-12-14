@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, Rocket, ExternalLink, FileDown } from 'lucide-react'
+import { Moon, Sun, ArrowUpRight, ArrowRight, ArrowDown, MessageCircle, Server, Network, Database, Workflow, Code2, Award, GraduationCap, Monitor, Cloud, UserRound, Rocket, ExternalLink, FileDown, Menu, X } from 'lucide-react'
 import { profile, stack, extra, experience, certs, education, statusLabel, t, t3, type Lang, type Tech } from './data'
 import { loadProjects, primaryImage, seedRecords, type ProjectRecord } from './lib/projects'
 import ProjectModal, { Placeholder } from './ProjectModal'
@@ -105,6 +105,27 @@ export default function App() {
   const [projects, setProjects] = useState<ProjectRecord[]>(seedRecords)
   const [selected, setSelected] = useState<ProjectRecord | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  /** Cierra el menú móvil y luego baja a la sección (si se hace a la vez, el cierre cancela el scroll). */
+  const goTo = (e: React.MouseEvent, id: string) => {
+    e.preventDefault()
+    setMenuOpen(false)
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      history.replaceState(null, '', `#${id}`)
+    }, 240)
+  }
+
+  // Menú móvil: se cierra con Escape y al pasar a escritorio
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onMq = () => mq.matches && setMenuOpen(false)
+    document.addEventListener('keydown', onKey); mq.addEventListener('change', onMq)
+    return () => { document.removeEventListener('keydown', onKey); mq.removeEventListener('change', onMq) }
+  }, [menuOpen])
   const tx = t[lang]; const ux = t3[lang]; const hx = heroText[lang]
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
@@ -152,14 +173,42 @@ export default function App() {
             <button className="btn btn-sm" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label={tx.lang}>{lang === 'es' ? 'EN' : 'ES'}</button>
             <button className="btn btn-sm !px-0 w-9" onClick={() => setDark(!dark)} aria-label={tx.theme}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>
             <a href="#contact" className="btn btn-solid btn-sm hidden sm:inline-flex">{ux.cta}</a>
+            <button className="btn btn-sm !px-0 w-9 lg:hidden" onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')}
+              aria-expanded={menuOpen} aria-controls="mobile-menu">
+              {menuOpen ? <X size={17} /> : <Menu size={17} />}
+            </button>
           </div>
         </div>
+
+        {/* Menú móvil */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav id="mobile-menu" className="border-t lg:hidden rule" style={{ background: 'var(--bg)' }}
+              initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
+              <ul className="mx-auto flex max-w-6xl flex-col px-6 py-3">
+                {nav.map(([id, label]) => (
+                  <li key={id}>
+                    <a href={`#${id}`} onClick={(e) => goTo(e, id)} aria-current={active === id ? 'true' : undefined}
+                      className={`flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-semibold transition-colors ${active === id ? 'accent' : ''}`}
+                      style={active === id ? { background: 'color-mix(in srgb, var(--accent) 10%, transparent)' } : undefined}>
+                      {label}<ArrowRight size={16} className="muted" />
+                    </a>
+                  </li>
+                ))}
+                <li className="mt-2 border-t pt-3 rule">
+                  <a href="#contact" onClick={(e) => goTo(e, 'contact')} className="btn btn-solid w-full">{ux.cta}</a>
+                </li>
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="top">
         {/* HERO — bento: todo lo importante en la primera pantalla */}
         <div className="tech-bg relative overflow-hidden">
-          <div className="relative z-10 mx-auto grid max-w-6xl content-center gap-4 px-6 py-8 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+          <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 content-center gap-4 px-6 py-8 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-4 lg:grid-rows-[auto_auto]">
             {/* Intro */}
             <Tile className="flex flex-col justify-between gap-7 p-7 sm:p-8 lg:col-span-2 lg:col-start-1 lg:row-start-1" delay={0}>
               <div>
@@ -220,7 +269,7 @@ export default function App() {
 
           {featured && (
             <Reveal className="mt-8">
-              <div className="glass grid overflow-hidden rounded-3xl lg:grid-cols-[1.15fr_1fr]" style={{ background: 'var(--card)', borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--line))' }}>
+              <div className="glass grid grid-cols-1 overflow-hidden rounded-3xl lg:grid-cols-[1.15fr_1fr]" style={{ background: 'var(--card)', borderColor: 'color-mix(in srgb, var(--accent) 40%, var(--line))' }}>
                 <button onClick={() => setSelected(featured)} className="group block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[250px]" aria-label={`${more}: ${featured.title}`}>
                   {primaryImage(featured)
                     ? <img src={primaryImage(featured)} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -244,11 +293,11 @@ export default function App() {
             </Reveal>
           )}
 
-          <div className={`mt-5 grid gap-5 sm:grid-cols-2 ${rest.length % 3 === 0 || rest.length > 4 ? 'lg:grid-cols-3' : ''}`}>
+          <div className={`mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 ${rest.length % 3 === 0 || rest.length > 4 ? 'lg:grid-cols-3' : ''}`}>
             {rest.map((p, i) => {
               const thumb = primaryImage(p)
               return (
-                <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full">
+                <Reveal key={p.id} delay={(i % 2) * 0.06} className="h-full min-w-0">
                   <motion.button onClick={() => setSelected(p)} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                     className="group flex h-full w-full cursor-pointer flex-col rounded-3xl border p-3 text-left rule"
                     style={{ background: 'var(--paper)', color: 'var(--paper-ink)' }} aria-label={`${more}: ${p.title}`}>
@@ -265,7 +314,7 @@ export default function App() {
                     </ul>
                     <div className="mt-auto flex items-end justify-between gap-3 px-2 pb-1 pt-3">
                       <div className="min-w-0">
-                        <p className="display truncate text-lg">{p.title}</p>
+                        <p className="display line-clamp-2 text-lg leading-snug">{p.title}</p>
                         <p className="mt-0.5 truncate text-xs opacity-60">{statusLabel[p.status][lang]}</p>
                       </div>
                       <span className="flex shrink-0 items-center gap-1.5 rounded-full py-2 pl-4 pr-2 text-xs font-bold" style={{ background: 'var(--paper-ink)', color: 'var(--paper)' }}>
